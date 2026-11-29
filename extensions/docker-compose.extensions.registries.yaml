@@ -1,6 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
-# npm registry, image registry and git server for Rule Studio's rule pipeline.
-# Add this file after the extensions compose files to turn on Build & Test.
 
 services:
   verdaccio:

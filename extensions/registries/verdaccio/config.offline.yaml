@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
-# Air-gapped: no uplinks, so only packages already in storage are served.
 storage: /verdaccio/storage/data
 plugins: /verdaccio/plugins
 

@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
-# Online: packages missing from storage are fetched from the uplinks and kept.
 storage: /verdaccio/storage/data
 plugins: /verdaccio/plugins
 
