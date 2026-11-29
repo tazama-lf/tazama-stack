@@ -412,7 +412,19 @@ The `biar-nifi-init` container imports the Tazama flow from [`nifi/tazama.xml`](
 1. Open the NiFi UI: <http://localhost:8088/nifi> in `none` mode, or <https://localhost:8443/nifi> in `keycloak` mode (see [9.5](#95-nifi-authentication-modes))
 2. Edit the imported flow, or build your own, reading from the PostgreSQL databases on Server A (`SERVER_A_HOST:15432`) and Server B (`SERVER_B_HOST:15433`)
 
-**Flows imported before the orchestrator API key:** `biar-nifi-init` does not re-import a flow that already exists, so its trigger processors do not get the `x-api-key` header, and the new orchestrator rejects their requests. Before deploying it, update the existing flow in place: for every InvokeHTTP processor that calls the orchestrator's `/checksubmit` (in the Tazama flow, the 25 whose *Remote URL* is `#{phttp}`, plus any whose URL you changed to a literal address), stop it, add the property `x-api-key` with the value `${ORCHESTRATOR_API_KEY}`, and start it again. The flow and its queued data are kept.
+**Flows imported before the orchestrator API key:** `biar-nifi-init` does not re-import a flow that already exists, so its trigger processors do not get the `x-api-key` header, and the new orchestrator rejects their requests. Update the running stack in this order, so that no trigger is rejected:
+
+1. Set `TAZAMA_ORCHESTRATOR_API_KEY` in `biar/secrets.env`, then recreate `biar-nifi` so the container has the variable. `${ORCHESTRATOR_API_KEY}` only resolves in a NiFi container that was created with it. The flow and its queued data are kept in the volumes listed below. With DockerHub images (for source builds, use `docker-compose.dev.biar.yaml` instead of `docker-compose.hub.biar.yaml`):
+
+   ```
+   docker compose --env-file .env --env-file secrets.env -p tazama-biar \
+     -f ./docker-compose.biar.infrastructure.yaml \
+     -f ./docker-compose.hub.biar.yaml \
+     up -d --no-deps --force-recreate biar-nifi
+   ```
+
+2. For every InvokeHTTP processor that calls the orchestrator's `/checksubmit` (in the Tazama flow, the 25 whose *Remote URL* is `#{phttp}`, plus any whose URL you changed to a literal address), stop it, add the property `x-api-key` with the value `${ORCHESTRATOR_API_KEY}`, and start it again. The current orchestrator ignores the header, so the triggers keep working.
+3. Redeploy BIAR to start the orchestrator that checks the key.
 
 NiFi state and flow configuration are persisted in named Docker volumes (`nifi_conf`, `nifi_state`, `nifi_db`, `nifi_flowfile`, `nifi_content`, `nifi_provenance`, and `nifi_machine_identity` in `keycloak` mode). These volumes survive container restarts. They are removed by a teardown with `--volumes`.
 
