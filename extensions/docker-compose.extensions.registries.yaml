@@ -50,6 +50,8 @@ services:
       - RULE_GIT_OWNER=tazama-rules
       - RULE_GIT_BRANCH=staging
       - RULE_GIT_TOKEN=${TAZAMA_TRS_GITEA_TOKEN:-}
+      - TAZAMA_IMAGE_TAG=${TAZAMA_VERSION}
+      - TAZAMA_SQL_DIR=/data/sql
     extra_hosts:
       - host.docker.internal:host-gateway
     group_add:
@@ -58,6 +60,7 @@ services:
       - label=disable
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - ../core/postgres/migration:/data/sql:ro
 
 volumes:
   verdaccio_storage:
