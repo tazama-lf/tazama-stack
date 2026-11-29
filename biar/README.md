@@ -605,6 +605,7 @@ Before `secrets.env` existed, these values were committed in the compose and env
 |---|---|---|
 | `TAZAMA_S3_ACCESS_KEY` | `tazama` | automation-orchestrator, JupyterHub, ozone-aws-cli, NiFi flow (set by biar-nifi-init) |
 | `TAZAMA_S3_SECRET_KEY` | `tazama` | same as above |
+| `TAZAMA_ORCHESTRATOR_API_KEY` | (empty - generate: `openssl rand -hex 24`) | automation-orchestrator, NiFi trigger processors |
 | `TAZAMA_CORE_PG_PASSWORD` | `unused` | NiFi flow, core PostgreSQL connections (set by biar-nifi-init) |
 | `TAZAMA_EXT_PG_PASSWORD` | `unused` | NiFi flow, extensions PostgreSQL connections (set by biar-nifi-init) |
 | `TAZAMA_COUCHDB_USERNAME` | `simon` | unstructured pipeline |
