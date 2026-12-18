@@ -24,10 +24,6 @@ packages:
     access: $all
     publish: $authenticated
     proxy: github
-  '@frmscoe/*':
-    access: $all
-    publish: $authenticated
-    proxy: github
   '**':
     access: $all
     publish: $authenticated

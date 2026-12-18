@@ -14,9 +14,6 @@ packages:
   '@tazama-lf/*':
     access: $all
     publish: $authenticated
-  '@frmscoe/*':
-    access: $all
-    publish: $authenticated
   '**':
     access: $all
     publish: $authenticated
