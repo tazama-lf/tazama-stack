@@ -24,6 +24,10 @@ packages:
     access: $all
     publish: $authenticated
     proxy: github
+  # Local only: no proxy, so this scope never resolves from npmjs or GitHub.
+  '@frmscoe/*':
+    access: $all
+    publish: $authenticated
   '**':
     access: $all
     publish: $authenticated
